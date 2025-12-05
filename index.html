@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grade Calculator</title>
+</head>
+<body>
+  <h1>Grade Calculator</h1>
+
+  <!-- Input box where the user types a score -->
+  <p>Enter a score (0 - 100):</p>
+  <input id="score" type="number">
+
+  <!-- Button to run the calculation -->
+  <button onclick="calculateGrade()">Calculate Grade</button>
+
+  <!-- Area where the result will show -->
+  <p id="result"></p>
+
+  <script>
+    function calculateGrade() {
+      // Get the value from the input box
+      let score = document.getElementById("score").value;
+
+      // Change the value into a number
+      score = Number(score);
+
+      // Check if the input is valid
+      if (score < 0 || score > 100 || isNaN(score)) {
+        document.getElementById("result").innerText = "Please enter a number between 0 and 100.";
+        return; // Stop here if input is not valid
+      }
+
+      // Decide the grade using if/else
+      let grade = "";
+      let meaning = "";
+      let color = "";
+	  
+      if (score >= 85) {
+        grade = "A";
+        meaning = "EXCELLENT PERFORMANCE!";
+		color = "green";
+      } else if (score >= 75) {
+        grade = "B";
+        meaning = "Good effort—keep improving.";
+		color = "blue";
+      } else if (score >= 65) {
+        grade = "C";
+        meaning = "Average work, needs more review.";
+		color = "yellow";
+      } else if (score >= 50) {
+        grade = "D";
+        meaning = "Below average, work harder.";
+		color = "orange";
+      } else {
+        grade = "F";
+        meaning = "Failing, must study more consistently.";
+		color = "red";
+      }
+
+      // Show the result with both grade and meaning
+      document.getElementById("result").innerText =
+        "Your grade is: " + grade + " → " + meaning;
+    }
+  </script>
+</body>
+</html>
